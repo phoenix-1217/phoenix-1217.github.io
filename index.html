@@ -255,7 +255,7 @@ b.hol{display:block}
 <section class="step" id="p" data-until="2026-12-17T06:00"><div class="t"><b>준비물</b><span>각자</span></div><div>
 <div class="lg2"><span><i class="bm"></i><b>꼭 챙기기</b></span><span><i class="bo"></i>있으면 좋음</span><span>누르면 초록 체크 (폰에 저장)</span></div>
 <div class="ck">
-<div><h4>스키</h4><ul><li class="must">방수 장갑</li><li class="must">이너 상하 — 면 말고 기능성·히트텍</li><li class="must">긴 양말 2켤레 — 정강이 덮고 무릎 아래까지 (부츠보다 높게)</li><li class="must">스키복 — 야간 2명만</li><li class="must">고글 또는 선글라스 — 헬멧에 없음</li><li class="sep">있으면 좋음</li><li class="opt">넥워머</li><li class="opt">보온층 (플리스)</li><li class="opt">음료수 · 물</li><li class="opt">선크림 · 립밤</li></ul></div>
+<div><h4>스키</h4><ul><li class="must">방수 장갑</li><li class="must">이너 상하 — 면 말고 기능성·히트텍</li><li class="must">긴 양말 2켤레 — 정강이 덮고 무릎 아래까지 (부츠보다 높게)</li><li class="must">스키복 — 야간 2명만</li><li class="must">고글 또는 선글라스 — 바이저 헬멧 빌리면 빼도 됨</li><li class="sep">있으면 좋음</li><li class="opt">넥워머</li><li class="opt">보온층 (플리스)</li><li class="opt">음료수 · 물</li><li class="opt">선크림 · 립밤</li></ul></div>
 <div><h4>블루캐니언</h4><ul><li class="must">수영복</li><li class="must">비닐봉지 (젖은 옷)</li><li class="sep">있으면 좋음</li><li class="opt">캡 모자</li></ul></div>
 <div><h4>지갑 · 폰</h4><ul><li class="must">신분증</li><li class="must">휴대전화</li><li class="sep">있으면 좋음</li><li class="opt">보조배터리 · 충전기</li></ul></div>
 <div><h4>숙소 · 귀가</h4><ul><li class="must">칫솔 · 치약</li><li class="must">여벌 속옷 2벌</li><li class="must">갈아입을 옷 (잘 때 · 귀가)</li><li class="sep">있으면 좋음</li><li class="opt">스킨 · 로션</li><li class="opt">편한 신발</li><li class="opt">물티슈</li></ul></div>
@@ -560,7 +560,7 @@ b.hol{display:block}
 <ul class="calls"><li><span>다쳤을 때</span><small>의무실 (유스호스텔 1층) · 슬로프에선 패트롤</small><a href="tel:0333306363"><b>033-330-6363</b></a></li><li><span>리프트권·패키지</span><small>통합 매표소 (스키하우스)</small><a href="tel:0333306383">033-330-6383</a></li><li><span>장비 (부츠·스키)</span><small>장비 대여소 (스키하우스 B1)</small><a href="tel:0333306359">033-330-6359</a></li><li><span>스키복</span><small>에어리얼 (스키하우스 B1)</small><a href="tel:0333306398">033-330-6398</a></li><li><span>스키복 차선</span><small>제트스키 (단지 밖)</small><a href="tel:01075166516">010-7516-6516</a></li><li><span>치킨</span><small>리에토 (블루동)</small><a href="tel:0333306023">033-330-6023</a></li><li><span>스파</span><small>블루캐니언</small><a href="tel:0333303200">033-330-3200</a></li><li><span>볼링·노래방</span><small>센터플라자 시설</small><a href="tel:0333306324">033-330-6324</a></li><li><span>객실·기타</span><small>휘닉스 대표</small><a href="tel:15770069">1577-0069</a></li></ul>
 </div></section>
 
-<footer><p>11/28 10:51 갱신 · 가격·시간은 공식 안내와 최근 후기 기준<br><span id="offl">스키장에서 안 터질 때 대비: 출발 전 와이파이에서 한 번 열어 두기</span></p></footer>
+<footer><p>11/28 10:53 갱신 · 가격·시간은 공식 안내와 최근 후기 기준<br><span id="offl">스키장에서 안 터질 때 대비: 출발 전 와이파이에서 한 번 열어 두기</span></p></footer>
 </main>
 <script type="application/json" id="chgd">[]
 </script>
@@ -587,7 +587,7 @@ document.getElementById('mv').onclick=e=>{const b=e.target.closest('button');if(
 document.getElementById('fmore').onclick=()=>{open_=!open_;draw();if(!open_)document.getElementById('ftab').scrollIntoView({block:'start'})};
 draw();
 const K='phoenix-pack-v1';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
-const _o=[...document.querySelectorAll('.ck li:not(.sep)')].map(l=>l.textContent);if(Object.keys(st).some(k=>/^\d+$/.test(k))){const ns={};const old=_o.filter(x=>x!=='고글 또는 선글라스 — 헬멧에 없음');Object.keys(st).forEach(k=>{if(/^\d+$/.test(k)&&old[+k])ns[old[+k]]=st[k]});st=ns}
+const _o=[...document.querySelectorAll('.ck li:not(.sep)')].map(l=>l.textContent);if(Object.keys(st).some(k=>/^\d+$/.test(k))){const ns={};const old=_o.filter(x=>x!=='고글 또는 선글라스 — 바이저 헬멧 빌리면 빼도 됨');Object.keys(st).forEach(k=>{if(/^\d+$/.test(k)&&old[+k])ns[old[+k]]=st[k]});st=ns}
 document.querySelectorAll('.ck li:not(.sep)').forEach(li=>{const i=li.textContent;if(st[i])li.classList.add('on');li.onclick=()=>{li.classList.toggle('on');st[i]=li.classList.contains('on');try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}});
 })();
 
