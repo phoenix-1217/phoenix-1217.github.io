@@ -75,7 +75,7 @@ figure.nmap{margin:14px 0;max-width:720px}figure.nmap img{width:100%;display:blo
 .lg{font-size:14px;color:#555;margin:4px 0}.lg .must{font-weight:700;color:#b91c1c}.lg .opt{color:#777;border-bottom:1px dashed #999}
 #ftab .m3{color:#555;font-size:13.5px;font-weight:400}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.g2 img{width:100%}
-.more{display:block;width:100%;margin:8px 0 0;padding:12px;font:inherit;font-weight:700;background:#fff;border:1px solid var(--ink);cursor:pointer}.more:hover{background:#f3efe6}
+button.more{display:block;width:100%;margin:8px 0 0;padding:12px;font:inherit;font-weight:700;background:#fff;border:1px solid var(--ink);cursor:pointer}button.more:hover{background:#f3efe6}
 .flow{margin:10px 0 18px}.flow svg{width:100%;height:auto;display:block}
 .wx{border-left:3px solid var(--ink);padding:8px 14px;margin:0 0 16px;background:#f6f1e9}.wx table{margin:6px 0;font-size:15px}.wx td{padding:3px 12px 3px 0;border:0}.wx small{color:#6b7280}
 .wx .ok{color:#15803d}.wx .no{color:#b91c1c}
@@ -158,7 +158,23 @@ details.more{margin:14px 0;border-top:1px solid var(--rule)}details.more>summary
 :root{color-scheme:only light}
 @media (max-width:480px){.ck{grid-template-columns:1fr}}
 #ftab small{font-size:13.5px}#fempty{font-size:16px;color:#b91c1c;font-weight:700}
-.hol{color:#b42318;font-size:14px}</style>
+.hol{color:#b42318;font-size:14px}
+/* juns 11-28: mobile hierarchy — 섹션 > 소제목 > 항목 > 더보기 */
+@media (max-width:720px){
+ .step.acc.open .t{position:sticky;top:var(--navh,46px);z-index:20;background:var(--ink);color:#fff;padding-left:14px;border-bottom:0}
+ .step.acc.open .t span{color:#c9d1dc}.step.acc.open .t::after{right:12px;color:#fff}
+ .step.acc.open>div:nth-child(2){padding:4px 2px 36px}
+ .step h3{font-size:20px;font-weight:800;margin:34px 0 10px;padding-top:10px;border-top:2px solid var(--ink)}
+ .tw tr td:first-child{font-size:16.5px}
+ details.more{margin:18px 0;border:0}
+ details.more>summary{font-size:15.5px;font-weight:700;padding:12px 14px;background:#efebe3;color:var(--ink);min-height:0;list-style:none;display:flex;gap:10px;align-items:baseline}
+ details.more>summary::-webkit-details-marker{display:none}
+ details.more>summary::before{content:"더 보기";font-size:12.5px;font-weight:600;color:#6b6457;white-space:nowrap}
+ details.more[open]>summary::before{content:"접기"}
+ details.more[open]>summary{border-bottom:0}
+ details.more[open]{padding-bottom:6px;border-bottom:1px solid #d8d3c8}
+}
+</style>
 </head><body><main>
 <div class="top"><span>PHOENIX PARK · 12.17–18</span></div>
 <h1>휘닉스 <mark>1박 2일</mark></h1>
@@ -573,7 +589,7 @@ addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 for(const id in R){const s=document.getElementById(id);const c=s&&s.children[1];if(!c||!R[id].length)continue;
 const d=document.createElement('div');d.className='rnote';d.innerHTML='<b>최근 후기</b>'+R[id].slice(0,2).map(x=>'<p>'+esc(x.t)+' <a href="'+esc(x.u)+'" target="_blank">'+esc(x.d)+'</a></p>').join('');c.prepend(d)}})()</script>
-<script>(function(){if(!matchMedia('(max-width:720px)').matches)return;
+<script>(function(){if(!matchMedia('(max-width:720px)').matches)return;const nv=document.querySelector('nav.toc');if(nv){const sv=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');sv();addEventListener('resize',sv)}
 const S=[...document.querySelectorAll('section.step')];if(!S.length)return;S[0].id&&S[0].setAttribute('data-first','');S[0].style.marginTop='28px';
 const open=(s,on)=>{s.classList.toggle('open',on);if(on)s.classList.remove('past')};
 S.forEach(s=>{s.classList.add('acc');if(s.classList.contains('past')){const g=document.createElement('span');g.className='ago';g.textContent='지난 일정';s.querySelector('.t').appendChild(g)}
