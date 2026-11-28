@@ -77,7 +77,7 @@ figure.nmap{margin:14px 0;max-width:720px}figure.nmap img{width:100%;display:blo
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.g2 img{width:100%}
 button.more{display:block;width:100%;margin:8px 0 0;padding:12px;font:inherit;font-weight:700;background:#fff;border:1px solid var(--ink);cursor:pointer}button.more:hover{background:#f3efe6}
 .flow{margin:10px 0 18px}.flow svg{width:100%;height:auto;display:block}
-.wx{border-left:3px solid var(--ink);padding:8px 14px;margin:0 0 16px;background:#f6f1e9}.wx table{margin:6px 0;font-size:15px}.wx td{padding:3px 12px 3px 0;border:0}.wx small{color:#6b7280}
+.wx{padding:10px 0;margin:0 0 8px;border-bottom:1px solid #d8d3c8}.wx table{margin:6px 0;font-size:15px}.wx td{padding:3px 12px 3px 0;border:0}.wx small{color:#6b7280}
 .wx .ok{color:#15803d}.wx .no{color:#b91c1c}
 #cf{margin-top:-4px}#cf button{font-size:13px}.fc{font-style:normal;font-size:12px;color:#6b7280}#ftab .ct{white-space:nowrap;color:#55657a;font-size:13px}
 .ill{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 18px}.ill figure{margin:0;border-top:2px solid var(--ink);padding-top:6px}.ill img{width:100%;display:block}.ill figcaption{font-size:13px;color:#55657a}.ill figcaption b{display:block;font-size:15px;color:var(--ink)}
@@ -186,6 +186,7 @@ details.more{margin:14px 0;border-top:1px solid var(--rule)}details.more>summary
 <div><b>블루캐니언</b><span>10:00–18:00</span></div>
 <div class="hl"><b>체크아웃</b><span>11:00 / 13:00</span></div>
 </div>
+<div class="wx"><b>날씨 예보 · 봉평</b> <small>12/2쯤부터 예보가 나오면 자동으로 채워짐</small></div>
 <nav class="toc">
 <a href="#p"><b>준비물</b><span>살 것 · 챙길 것 · 장보기</span></a>
 <a href="#call"><b>전화</b><span>누르면 바로 전화</span></a>
@@ -199,7 +200,6 @@ details.more{margin:14px 0;border-top:1px solid var(--rule)}details.more>summary
 </nav>
 
 <section class="step" id="p" data-until="2026-12-17T06:00"><div class="t"><b>준비물</b><span>각자</span></div><div>
-<div class="wx"><b>날씨 예보 · 봉평</b> <small>12/2쯤부터 예보가 나오면 자동으로 채워짐</small></div>
 <div class="lg2"><span><i class="bm"></i><b>꼭 챙기기</b></span><span><i class="bo"></i>있으면 좋음</span><span><i class="bd"></i>누르면 체크 (폰에 저장)</span></div>
 <div class="ck">
 <div><h4>스키</h4><ul><li class="must">방수 장갑</li><li class="must">이너 상하 — 면 말고 기능성·히트텍</li><li class="must">긴 양말 2켤레 — 정강이 덮고 무릎 아래까지 (부츠보다 높게)</li><li class="must">스키복 — 야간 2명만</li><li class="sep">있으면 좋음</li><li class="opt">넥워머</li><li class="opt">보온층 (플리스)</li><li class="opt">음료수 · 물</li><li class="opt">선크림 · 립밤</li></ul></div>
@@ -278,7 +278,7 @@ details.more{margin:14px 0;border-top:1px solid var(--rule)}details.more>summary
 <details class="more"><summary>야간 2명 — 16~22시 · 야간권 고르기</summary>
 <div class="night"><ol>
 <li><b>16:00</b><div>낮 4시간 끝. <b>리프트권도 16시에 끝남</b> → 야간은 새 권 필요</div></li>
-<li><b>16~18</b><div><b>정설</b> (슬로프 닫힘). 객실에서 쉬기가 제일 확실. 정설 동안 장비 무료로 맡기는 곳은 못 찾음 — 후기에선 스키하우스 실내 난간에 세워 두고 숙소에서 쉼</div></li>
+<li><b>16~18</b><div><b>정설</b> (슬로프 닫힘). 객실에서 쉬기가 제일 확실. 정설 동안 장비 무료로 맡기는 곳은 못 찾음. 지난 시즌엔 스키하우스 실내 난간에 세워 둔 후기가 있지만, <b>올해 11/25엔 공용공간에 둔 장비를 직원이 제지</b> → 오전에 장비 받을 때 정설 동안 둘 곳 물어보기</div></li>
 <li><b>18:00</b><div>야간 시작</div></li>
 <li><b>22:00</b><div>야간 끝 → 장비는 스키하우스 B1 장비대여소에 반납</div></li>
 </ol>
@@ -578,19 +578,36 @@ addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();}
 </script><script>(function(){const tb=document.querySelector('.roadtab tbody');const box=document.getElementById('roadbars');if(!tb||!box)return;const m=s=>{const h=/(\d+)시간/.exec(s),mi=/(\d+)분/.exec(s);return (h?+h[1]*60:0)+(mi?+mi[1]:0)};const rows=[...tb.rows].map(r=>({t:r.cells[0].innerText.trim(),a:m(r.cells[1].innerText),h:m(r.cells[2].innerText),as:r.cells[1].innerText.trim(),hs:r.cells[2].innerText.trim()}));const mx=Math.max(...rows.map(r=>r.h));const best=Math.min(...rows.map(r=>r.a));const bh=Math.min(...rows.map(r=>r.h));box.innerHTML='<div class="lg"><i class="a" style="background:#0f2a4a"></i>수원역까지<i style="background:#94a3b8"></i>집까지 (수원 거쳐)</div>'+rows.map(r=>`<div class="br${r.a===best?' best':''}"><b>${r.t}</b><div class="tr2"><div class="a" style="width:${r.a/mx*100}%">${r.as}${r.a===best?'':' (+'+(r.a-best)+'분)'}</div><div class="h" style="width:${r.h/mx*100}%">${r.hs}${r.h===bh?'':' (+'+(r.h-bh)+'분)'}</div></div></div>`).join('')})()</script>
 <script>document.querySelectorAll('.facmap .fp').forEach(b=>b.onclick=()=>{const c=document.getElementById('fc'+b.dataset.i);document.querySelectorAll('.fc').forEach(x=>{x.classList.remove('hit');if(x!==c)x.open=false});c.open=true;c.classList.add('hit');c.scrollIntoView({behavior:'smooth',block:'center'})})</script>
 <script type="application/json" id="rn">{
-  "p": [],
-  "m": [],
-  "r": [],
-  "fac": [],
-  "f": [],
-  "d2": [],
-  "t": []
-}
-</script>
+ "p": [],
+ "m": [
+  {
+   "d": "11/25",
+   "t": "블루동 1층 체크인 → 호텔 지나 스키하우스까지 사진으로 동선 확인 가능",
+   "u": "https://m.blog.naver.com/sunshine-1202/224492224432"
+  }
+ ],
+ "r": [
+  {
+   "d": "11/25",
+   "t": "정설 동안 공용공간에 장비를 두면 직원이 제지 — 야간 2명은 둘 곳 미리 묻기",
+   "u": "https://m.dcinside.com/board/snowboard/120970"
+  }
+ ],
+ "fac": [
+  {
+   "d": "11/24",
+   "t": "12시에 모바일로 객실 고르고, 정비 완료 연락 받은 뒤 입실",
+   "u": "https://m.blog.naver.com/1thth/224489116722"
+  }
+ ],
+ "f": [],
+ "d2": [],
+ "t": []
+}</script>
 <script>(function(){let R={};try{R=JSON.parse(document.getElementById('rn').textContent)}catch(e){return}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 for(const id in R){const s=document.getElementById(id);const c=s&&s.children[1];if(!c||!R[id].length)continue;
-const d=document.createElement('div');d.className='rnote';d.innerHTML='<b>최근 후기</b>'+R[id].slice(0,2).map(x=>'<p>'+esc(x.t)+' <a href="'+esc(x.u)+'" target="_blank">'+esc(x.d)+'</a></p>').join('');c.prepend(d)}})()</script>
+const d=document.createElement('div');d.className='rnote';d.innerHTML='<b>최근 후기</b>'+R[id].slice(0,3).map(x=>'<p>'+esc(x.t)+' <a href="'+esc(x.u)+'" target="_blank">'+esc(x.d)+'</a></p>').join('');c.prepend(d)}})()</script>
 <script>(function(){if(!matchMedia('(max-width:720px)').matches)return;const nv=document.querySelector('nav.toc');if(nv){const sv=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');sv();addEventListener('resize',sv)}
 const S=[...document.querySelectorAll('section.step')];if(!S.length)return;S[0].id&&S[0].setAttribute('data-first','');S[0].style.marginTop='28px';
 const open=(s,on)=>{s.classList.toggle('open',on);if(on)s.classList.remove('past')};
