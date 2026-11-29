@@ -108,7 +108,7 @@ function popup(b){const its=D.P.filter(p=>p.b===b&&on[p.c]);
  return `<div class="pp"><h3>${D.B[b].n}</h3><div class="w">숙소에서 걸어서 ${mins(b)}분 · ${D.R[b]?D.R[b].d+'m':'같은 건물'}</div><ul>${its.map(p=>`<li class="${open(p)?'':'closed'}"><b>${p.n} <span style="color:${C[p.c][2]};font-weight:500">· ${p.f}</span></b>12/17 ${tstr(p)}${p.m!==null&&p.e!==48?' · 18일 '+p.m+'시~':''}<br>${p.d}${p.tel?` · <a href="tel:${p.tel}">${p.tel}</a>`:''}</li>`).join('')}</ul></div>`}
 let pop=null;
 function selectB(b){SEL={b};render();if(D.R[b])map.fitBounds(L.latLngBounds(D.R[b].p).pad(.35),{maxZoom:18});
- pop=L.popup({offset:[0,-28],autoPan:true}).setLatLng(D.B[b].ll).setContent(popup(b)).openOn(map)}
+ pop=L.popup({offset:[0,-28],autoPan:true}).setLatLng(D.B[b].ll).setContent(popup(b)).openOn(map);setTimeout(()=>{const c=pop.getElement();if(!c)return;const mt=document.getElementById('map').getBoundingClientRect().top,pt=c.getBoundingClientRect().top;if(pt<mt+8)map.panBy([0,pt-mt-8],{animate:false})},450)}
 function select(p){selectB(p.b);document.querySelectorAll('.it').forEach(e=>e.classList.toggle('sel',e.dataset.n===p.n))}
 function loc(p){const n=D.B[p.b].n,f=p.f,w=n.split(' ').pop();return f.startsWith(w)?n.replace(/ ?[^ ]+$/,'')+' '+f:n+' '+f}
 function drawList(){const L_=document.getElementById('list');L_.innerHTML='';
