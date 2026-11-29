@@ -49,7 +49,7 @@ const esc=s=>(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]
 D.rows.forEach((r,i)=>{
  const tt=r.t==null?'같은 건물 · 위치·영업 미확인':'차 편도 '+r.ts;const pop=`<b>${esc(r.n)}</b> <small>${esc(r.k)}</small><br>${tt}${r.toll?' · 통행료 '+esc(r.toll):''}<br>12/17·18: ${esc(r.h)}<br>${esc(r.note)}${r.rec?'<br><b>'+esc(r.rec)+'</b>':''}<br><small>${esc(r.a)}</small>${r.url?`<br><a href="${r.url}" target="_blank">지도·근거</a>`:''}`;
  r.m=L.circleMarker([r.lat,r.lon],{radius:r.rec?9:6,color:r.rec?'#000':'#fff',weight:r.rec?2.5:1.5,fillColor:C[r.band],fillOpacity:.95}).bindPopup(pop);
- if(r.rec&&innerWidth>820) r.m.bindTooltip(r.n.replace(/\(.*\)/,''),{permanent:true,direction:'right',className:'lab',offset:[8,0]});
+ if(false) r.m.bindTooltip(r.n.replace(/\(.*\)/,''),{permanent:true,direction:'right',className:'lab',offset:[8,0]});
  const tr=document.createElement('tr');tr.innerHTML=`<td class="t b${r.band}">${r.t==null?'같은<br>건물':r.ts}</td><td><button class="nm">${esc(r.n)}</button> <small>${esc(r.k)}</small><br><small>${esc(r.h)} · ${esc(r.note)}</small>${r.rec?'<br>'+esc(r.rec):''}</td>`;
  tr.querySelector('.nm').onclick=()=>{document.getElementById('map').scrollIntoView({block:'start'});setTimeout(()=>{map.setView([r.lat,r.lon],15);r.m.openPopup()},250)};r.tr=tr;document.getElementById('tb').appendChild(tr)});
 let cur='all';
