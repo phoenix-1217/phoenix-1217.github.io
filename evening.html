@@ -53,7 +53,7 @@ aside{display:flex;flex-direction:column;border-right:1px solid var(--line);back
 </style></head><body>
 <div id="app">
 <aside>
- <div class="hd"><a href="./" style="font-size:12px;color:#5f6876;text-decoration:none">← 여행 페이지</a><div class="k" style="margin-top:6px">12/17 목 · 숙소 오렌지동 기준</div><h1>걸어서 15분, 저녁에 갈 곳</h1>
+ <div class="hd"><a href="./#fac" onclick="if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}" style="display:inline-block;padding:10px 0;font-size:14px;color:#374151;text-decoration:none">← 여행 페이지로 돌아가기</a><div class="k" style="margin-top:6px">12/17 목 · 숙소 오렌지동 기준</div><h1>걸어서 15분, 저녁에 갈 곳</h1>
  <p>분 = 네이버 도보 길찾기 실제 경로(건물 입구까지). 항목을 누르면 지도에 걷는 길이 그려집니다.</p></div>
  <div class="ctl">
   <div class="row" id="tm"><button data-t="all" class="on">전체</button><button data-t="17">17시</button><button data-t="20">20시</button><button data-t="23">22~24시</button><button data-t="m">18일 아침</button></div>
