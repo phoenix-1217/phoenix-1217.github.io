@@ -120,7 +120,7 @@ function drawList(){const L_=document.getElementById('list');L_.innerHTML='';
    d.onclick=()=>{if(innerWidth<=860){map.closePopup();SEL={b:p.b};render();if(D.R[p.b])map.fitBounds(L.latLngBounds(D.R[p.b].p).pad(.35),{maxZoom:18});else map.setView(D.B[p.b].ll,17)}else select(p)};L_.appendChild(d)})}}
 const cats=document.getElementById('cats');
 for(const k in C){const b=document.createElement('button');b.className='on';b.dataset.c=k;b.style.setProperty('--c',C[k][2]);b.innerHTML=`<i style="background:${C[k][2]}"></i>${C[k][0]}`;cats.appendChild(b)}
-cats.onclick=e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.c]^=1;b.classList.toggle('on',!!on[b.dataset.c]);render()};
+cats.onclick=e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.c]^=1;b.classList.toggle('on',!!on[b.dataset.c]);if(SEL&&!D.P.some(p=>p.b===SEL.b&&on[p.c])){SEL=null;map.closePopup()}render()};
 document.getElementById('tm').onclick=e=>{if(!e.target.dataset.t)return;document.querySelectorAll('#tm button').forEach(x=>x.classList.toggle('on',x===e.target));T=e.target.dataset.t;render()};
 function render(){drawRoutes();drawLabels();drawList();if(SEL&&pop&&map.hasLayer(pop))pop.setContent(popup(SEL.b))}
 render();
