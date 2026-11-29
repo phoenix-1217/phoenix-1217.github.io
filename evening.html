@@ -58,7 +58,7 @@ aside{display:flex;flex-direction:column;border-right:1px solid var(--line);back
 <aside>
  <div class="hd"><a href="./#fac" style="display:inline-block;padding:10px 0;font-size:14px;color:#374151;text-decoration:none">← 여행 페이지로 돌아가기</a><div class="k" style="margin-top:6px">12/17 목 · 숙소 오렌지동 기준</div><h1>걸어서 15분, 저녁에 갈 곳</h1>
  <table class="sum"><tbody><tr><td>놀기</td><td><b>센터플라자</b> 걸어서 4분 · 볼링·양궁 23시, 노래방·오락실 24시간</td></tr><tr><td>22시 뒤 술</td><td>정문 밖 마노빈치상가 걸어서 14분 · 쟈기포차 새벽 1시·겟빳소 새벽 2시 폐점 표기 · 22시 뒤 주문은 전화 확인</td></tr><tr><td>편의점</td><td>센터플라자 CU 23시까지 → 그 뒤엔 GS25 한화 레드동(24시)</td></tr></tbody></table>
- <p style="margin-top:8px">분 = 네이버 도보 길찾기 실제 경로. 항목을 누르면 지도에 걷는 길이 그려집니다.</p></div>
+ <p style="margin-top:8px">분은 네이버 도보 경로 기준. 가게를 누르면 숙소에서 가는 길이 지도에 표시됩니다.</p></div>
  <div class="ctl">
   <div class="row" id="tm"><button data-t="all" class="on">전체</button><button data-t="17">17시</button><button data-t="20">20시</button><button data-t="23">22~24시</button><button data-t="m">18일 아침</button></div>
   <div class="row cats" id="cats"></div>
@@ -84,7 +84,7 @@ L.marker(D.B.home.ll,{icon:L.divIcon({className:'',html:'<div class="home"><div 
 // 모든 경로 얇게
 const routeLayer=L.layerGroup().addTo(map),labLayer=L.layerGroup().addTo(map);
 function drawRoutes(){routeLayer.clearLayers();
- const vis=new Set(D.P.filter(p=>on[p.c]&&open(p)).map(p=>p.b));
+ const vis=new Set(D.P.filter(p=>on[p.c]&&open(p)).map(p=>p.b));if(SEL)vis.add(SEL.b);
  for(const b in D.R){if(!vis.has(b))continue;const sel=SEL&&SEL.b===b;
   const cv=D.P.some(p=>p.b===b&&p.c==='cvs'&&on.cvs&&open(p));
   L.polyline(D.R[b].p,{color:sel?'#111827':(cv?'#1e4fd8':'#111827'),weight:sel?6:2.5,opacity:sel?.95:(cv?.45:.22),dashArray:sel?null:'2 6',lineCap:'round'}).addTo(routeLayer);
