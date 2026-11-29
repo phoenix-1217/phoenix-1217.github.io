@@ -109,7 +109,7 @@ function popup(b){const its=D.P.filter(p=>p.b===b&&on[p.c]);
 let pop=null;
 function selectB(b){SEL={b};render();if(D.R[b])map.fitBounds(L.latLngBounds(D.R[b].p).pad(.35),{maxZoom:18});
  pop=L.popup({offset:[0,-28],autoPan:true}).setLatLng(D.B[b].ll).setContent(popup(b)).openOn(map);setTimeout(()=>{const c=pop.getElement();if(!c)return;const mt=document.getElementById('map').getBoundingClientRect().top,pt=c.getBoundingClientRect().top;if(pt<mt+8)map.panBy([0,pt-mt-8],{animate:false})},450)}
-function select(p){selectB(p.b);document.querySelectorAll('.it').forEach(e=>e.classList.toggle('sel',e.dataset.n===p.n))}
+function select(p){selectB(p.b);SEL.c=p.c;document.querySelectorAll('.it').forEach(e=>e.classList.toggle('sel',e.dataset.n===p.n))}
 function loc(p){const n=D.B[p.b].n,f=p.f,w=n.split(' ').pop();return f.startsWith(w)?n.replace(/ ?[^ ]+$/,'')+' '+f:n+' '+f}
 function drawList(){const L_=document.getElementById('list');L_.innerHTML='';
  for(const c of ['cvs','play','meat','cafe']){if(!on[c])continue;
@@ -117,10 +117,10 @@ function drawList(){const L_=document.getElementById('list');L_.innerHTML='';
   const g=document.createElement('div');g.className='grp';g.textContent=C[c][0]+' '+its.filter(open).length+'곳'+(T==='all'?'':' (영업시간 기준)');L_.appendChild(g);
   its.forEach(p=>{if(uk(p)&&open(p)&&!shown){shown=true;const h=document.createElement('div');h.className='uk';h.textContent='아래는 겨울 운영·시간·가격을 아직 확인 못 한 곳';L_.appendChild(h)}const d=document.createElement('div');d.className='it'+(open(p)?'':' closed')+(SEL&&SEL.b===p.b?' sel':'');d.dataset.n=p.n;
    d.innerHTML=`<div class="mn">${mins(p.b)}<small>분</small></div><div><div class="t"><b style="background:${C[c][2]}">${C[c][0]}</b>${p.n}</div><div class="w">${loc(p)} · ${p.x?'<span class=q>시간 모름</span>':T==='m'&&p.m!==null&&p.e!==48?'18일 '+String(p.m).padStart(2,'0')+':00 개점':tstr(p)}${T==='23'&&!p.x&&p.e<=23&&p.e>22?' · <b>23시에 닫음</b>':''}</div><div class="d">${p.d}${p.tel?` · <a href="tel:${p.tel}" onclick="event.stopPropagation()">${p.tel}</a>`:''}</div></div>`;
-   d.onclick=()=>{if(innerWidth<=860){map.closePopup();SEL={b:p.b};render();if(D.R[p.b])map.fitBounds(L.latLngBounds(D.R[p.b].p).pad(.35),{maxZoom:18});else map.setView(D.B[p.b].ll,17)}else select(p)};L_.appendChild(d)})}}
+   d.onclick=()=>{if(innerWidth<=860){map.closePopup();SEL={b:p.b,c:p.c};render();if(D.R[p.b])map.fitBounds(L.latLngBounds(D.R[p.b].p).pad(.35),{maxZoom:18});else map.setView(D.B[p.b].ll,17)}else select(p)};L_.appendChild(d)})}}
 const cats=document.getElementById('cats');
 for(const k in C){const b=document.createElement('button');b.className='on';b.dataset.c=k;b.style.setProperty('--c',C[k][2]);b.innerHTML=`<i style="background:${C[k][2]}"></i>${C[k][0]}`;cats.appendChild(b)}
-cats.onclick=e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.c]^=1;b.classList.toggle('on',!!on[b.dataset.c]);if(SEL&&!D.P.some(p=>p.b===SEL.b&&on[p.c])){SEL=null;map.closePopup()}render()};
+cats.onclick=e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.c]^=1;b.classList.toggle('on',!!on[b.dataset.c]);if(SEL&&((SEL.c&&!on[SEL.c])||!D.P.some(p=>p.b===SEL.b&&on[p.c]))){SEL=null;map.closePopup();document.querySelectorAll('.it.sel').forEach(e=>e.classList.remove('sel'))}render()};
 document.getElementById('tm').onclick=e=>{if(!e.target.dataset.t)return;document.querySelectorAll('#tm button').forEach(x=>x.classList.toggle('on',x===e.target));T=e.target.dataset.t;render()};
 function render(){drawRoutes();drawLabels();drawList();if(SEL&&pop&&map.hasLayer(pop))pop.setContent(popup(SEL.b))}
 render();
