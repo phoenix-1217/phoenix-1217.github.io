@@ -66,4 +66,6 @@ function render(){const g=[];D.rows.forEach(r=>{const inb=cur==='all'||(cur==='r
 document.getElementById('more').onclick=()=>{all=!all;map.closePopup();document.querySelectorAll('tr.sel').forEach(x=>x.classList.remove('sel'));render()};
 document.getElementById('bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.b;map.closePopup();document.querySelectorAll('tr.sel').forEach(x=>x.classList.remove('sel'));document.querySelectorAll('#bar button').forEach(x=>x.classList.toggle('on',x===b));render()};
 const zl=()=>document.getElementById('map').classList.toggle('far',map.getZoom()<14);map.on('zoomend',zl);render();zl();
+(()=>{const q=new URLSearchParams(location.search),bb=q.get('b'),sl=q.get('sel');const go=v=>{const b=document.querySelector('#bar button[data-b="'+v+'"]');if(b)b.click()};
+ if(sl){const r=D.rows.find(x=>x.n===sl);if(r){go(r.rec?'rec':'all');setTimeout(()=>{r.tr.scrollIntoView({block:'center'});r.tr.click()},300)}}else if(bb)go(bb)})();
 </script></body></html>
